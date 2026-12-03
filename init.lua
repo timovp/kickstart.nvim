@@ -596,27 +596,39 @@ require('lazy').setup({
       --        For example, to see the options for `lua_ls`, you could go to: https://luals.github.io/wiki/settings/
       local servers = {
         -- clangd = {},
-        -- gopls = {},
-        pyright = {
-          python = {
-            analysis = {
-              autoSearchPaths = true,
-              useLibraryCodeForTypes = true,
-              -- Ignore all files for analysis to exclusively use Ruff for linting
-              diagnosticMode = 'workspace',
-              ignore = { '*' },
+        gopls = {
+          settings = {
+            gopls = {
+              analyses = {
+                unusedparams = true,
+              },
+              staticcheck = true,
+              gofumpt = true,
             },
           },
-          -- Using Ruff's import organizer
-          disableOrganizeImports = true,
         },
-        -- python = {
-        --   analysis = {
-        --     -- Ignore all files for analysis to exclusively use Ruff for linting
-        --     diagnosticMode = 'workspace',
-        --     ignore = { '*' },
-        --   },
-        -- },
+        pyright = {
+          settings = {
+            python = {
+              analysis = {
+                autoSearchPaths = true,
+                useLibraryCodeForTypes = true,
+                -- Ignore all files for analysis to exclusively use Ruff for linting
+                diagnosticMode = 'workspace',
+                ignore = { '*' },
+              },
+            },
+            -- Using Ruff's import organizer
+            disableOrganizeImports = true,
+          },
+        },
+        -- -- python = {
+        -- --   analysis = {
+        -- --     -- Ignore all files for analysis to exclusively use Ruff for linting
+        -- --     diagnosticMode = 'workspace',
+        -- --     ignore = { '*' },
+        -- --   },
+        -- -- },
         ruff = {
           init_options = {
             settings = {
@@ -673,22 +685,20 @@ require('lazy').setup({
       vim.list_extend(ensure_installed, {
         'stylua', -- Used to format Lua code
         'ruff',
+        'pyright',
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
+      -- mason-lspconfig v2 dropped `handlers`: register each server's settings with
+      -- vim.lsp.config, then mason-lspconfig enables the installed servers.
+      for server_name, server in pairs(servers) do
+        server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
+        vim.lsp.config(server_name, server)
+      end
+
       require('mason-lspconfig').setup {
         ensure_installed = {}, -- explicitly set to an empty table (Kickstart populates installs via mason-tool-installer)
-        automatic_installation = false,
-        handlers = {
-          function(server_name)
-            local server = servers[server_name] or {}
-            -- This handles overriding only values explicitly passed
-            -- by the server configuration above. Useful when disabling
-            -- certain features of an LSP (for example, turning off formatting for ts_ls)
-            server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-            require('lspconfig')[server_name].setup(server)
-          end,
-        },
+        automatic_enable = true,
       }
     end,
   },
@@ -886,7 +896,7 @@ require('lazy').setup({
       vim.api.nvim_create_autocmd('FileType', {
         pattern = {
           'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown',
-          'markdown_inline', 'python', 'query', 'vim', 'vimdoc',
+          'markdown_inline', 'python', 'query', 'vim', 'vimdoc', 'go',
         },
         callback = function(args)
           pcall(vim.treesitter.start, args.buf)

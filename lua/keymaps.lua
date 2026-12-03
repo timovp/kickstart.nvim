@@ -21,3 +21,4 @@ vim.keymap.set('i', '<F12>', '<Esc><CMD>lua vim.lsp.buf.definition()<CR>', { des
 -- make life easier with ; and : in normal mode
 vim.keymap.set('n', ';', ':', { desc = '<cmd>' })
 vim.keymap.set('n', '<enter>', ':<up>', { desc = 'Previous command' })
+vim.keymap.set('n', 'K', vim.lsp.buf.hover, {})

@@ -5,7 +5,7 @@ local function make_python_pretty()
   vim.api.nvim_set_hl(0, '@type.python', { fg = '#4EC9B0' })
   vim.api.nvim_set_hl(0, '@constructor.python', { fg = '#4EC9B0' })
   vim.api.nvim_set_hl(0, '@type.builtin.python', { fg = '#4EC9B0' })
-
+  vim.api.nvim_set_hl(0, '@module.python', { fg = '#4EC9B0' })
   ---------------------------------------------------------------------------
   -- #4FC1FF — constants (string literals)
   ---------------------------------------------------------------------------
@@ -28,7 +28,7 @@ local function make_python_pretty()
   vim.api.nvim_set_hl(0, '@function.builtin.python', { fg = '#DCDCAA' })
   vim.api.nvim_set_hl(0, '@function.method.call.python', { fg = '#DCDCAA' })
   vim.api.nvim_set_hl(0, '@function.method.python', { fg = '#DCDCAA' })
-  vim.api.nvim_set_hl(0, '@constructor.python', { fg = '#DCDCAA' })
+  -- vim.api.nvim_set_hl(0, '@constructor.python', { fg = '#DCDCAA' })
 
   ---------------------------------------------------------------------------
   -- #CE9178 — strings
