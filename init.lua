@@ -618,8 +618,10 @@ require('lazy').setup({
                 ignore = { '*' },
               },
             },
-            -- Using Ruff's import organizer
-            disableOrganizeImports = true,
+            pyright = {
+              -- Using Ruff's import organizer
+              disableOrganizeImports = true,
+            },
           },
         },
         -- -- python = {
